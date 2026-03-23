@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hopeful-hopper-a907c92cf0-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: hopeful-hopper-a907c92cf0
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

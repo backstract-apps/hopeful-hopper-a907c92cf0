@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: hopeful-hopper-a907c92cf0-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-97d663-coll-5d89393a7d66458095d935e47b1facfe/ # e.g. /infallible-naveen-... hopeful-hopper-a907c92cf0/
+  scaleTargetRef:
+    name: hopeful-hopper-a907c92cf0-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: hopeful-hopper-a907c92cf0-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
